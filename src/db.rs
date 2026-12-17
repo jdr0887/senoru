@@ -1,9 +1,9 @@
 use diesel::prelude::*;
 use diesel::r2d2::{self, ConnectionManager};
+use diesel_migrations::{EmbeddedMigrations, MigrationHarness};
 use std::env;
 use std::error::Error;
 use std::path;
-use diesel_migrations::{EmbeddedMigrations, MigrationHarness};
 
 pub type DbPool = r2d2::Pool<ConnectionManager<SqliteConnection>>;
 
@@ -27,4 +27,3 @@ pub fn init_db() -> Result<(), Box<dyn Error>> {
     conn.run_pending_migrations(MIGRATIONS).unwrap();
     Ok(())
 }
-
