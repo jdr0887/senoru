@@ -38,7 +38,10 @@ impl NewItem {
 
 impl Item {
     pub fn decrypt_contents(&self, mc: &MagicCrypt256) -> Result<String, Box<dyn Error>> {
-        let contents = mc.decrypt_base64_to_string(self.contents.as_ref().unwrap())?;
+        let contents = match &self.contents {
+            Some(c) => mc.decrypt_base64_to_string(c)?,
+            None => String::new(),
+        };
         Ok(contents)
     }
 }
